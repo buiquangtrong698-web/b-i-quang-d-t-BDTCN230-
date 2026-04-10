@@ -1,0 +1,48 @@
+DROP DATABASE IF EXISTS `STUDENT_DB`;
+CREATE DATABASE `STUDENT_DB`;
+USE `STUDENT_DB`;
+
+
+-- Bài tập 1 Sinh viên và lớp học
+
+
+CREATE TABLE `Class` (
+    `Class_Id` VARCHAR(20) PRIMARY KEY,
+    `Class_Name` VARCHAR(100) NOT NULL,
+    `Year_Study` INT NOT NULL
+);
+
+CREATE TABLE `Student` (
+    `Student_Id` VARCHAR(20) PRIMARY KEY,
+    `Full_Name` VARCHAR(50) NOT NULL,
+    `Dob` DATE,
+    `Class_Id` VARCHAR(20),
+    FOREIGN KEY (`Class_Id`) REFERENCES `Class` (`Class_Id`)
+);
+
+
+-- Bài tập 2 Sinh viên và môn học
+
+
+CREATE TABLE `Student_02` (
+    `Student_Id` VARCHAR(20) PRIMARY KEY,
+    `Full_Name` VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE `Subject` (
+    `Subject_Id` VARCHAR(20) PRIMARY KEY,
+    `Subject_Name` VARCHAR(50) NOT NULL,
+    `Credit` INT NOT NULL CHECK (`Credit` > 0)
+);
+
+
+-- Bài tập 3 Đăng ký môn học
+
+CREATE TABLE `Enrollment` (
+    `Student_Id` VARCHAR(20),
+    `Subject_Id` VARCHAR(20),
+    `Enroll_Date` DATE NOT NULL,
+    PRIMARY KEY (`Student_Id`, `Subject_Id`),
+    FOREIGN KEY (`Student_Id`) REFERENCES `Student_02` (`Student_Id`),
+    FOREIGN KEY (`Subject_Id`) REFERENCES `Subject` (`Subject_Id`)
+);
